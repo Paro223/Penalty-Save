@@ -1,0 +1,86 @@
+// renderer.v
+// Decides the colour of the pixel at (x, y). This is pure combinational
+// logic: a priority list of "is this pixel inside object N?" checks.
+// Objects earlier in the list are drawn on top of later ones.
+//
+// Screen layout (640 x 480, origin top-left):
+//   y   0.. 79  stands (colour chosen by the top level)
+//   y  24.. 51  message text (drawn over the stands)
+//   y  80.. 87  crossbar          x 160..479
+//   y  80..239  posts (8 px wide) at x 160..167 and 472..479
+//   y  88..239  net (grey grid inside the goal)
+//   y 240..243  goal line (white, full width)
+//   y 244..479  pitch (two-tone green stripes)
+//   penalty spot centred at (320, 400)
+module renderer (
+    input  wire        video_on,
+    input  wire [9:0]  x,
+    input  wire [9:0]  y,
+    input  wire [9:0]  keeper_x,   // centre of the keeper
+    input  wire [9:0]  keeper_y,   // top of the keeper
+    input  wire [9:0]  ball_x,     // top-left of the ball
+    input  wire [9:0]  ball_y,
+    input  wire        ball_show,  // draw the ball this frame?
+    input  wire        text_on,    // pixel belongs to a message letter
+    input  wire [23:0] stands_rgb, // stands colour (flashes on SAVE / GOAL)
+    output reg  [23:0] rgb         // {R[7:0], G[7:0], B[7:0]}
+);
+    // ---- Geometry -----------------------------------------------------
+    localparam GOAL_L    = 160, GOAL_R   = 480;   // outer edges of the posts
+    localparam POST_W    = 8;
+    localparam BAR_TOP   = 80,  BAR_BOT  = 88;
+    localparam GOAL_LINE = 240, LINE_H   = 4;
+    localparam SPOT_X    = 320, SPOT_Y   = 400, SPOT_R = 4;
+    localparam KEEP_HALF = 20,  KEEP_H   = 60;    // keeper is 40 x 60
+    localparam BALL_SIZE = 12;
+
+    // ---- Colours ------------------------------------------------------
+    localparam C_WHITE  = 24'hFFFFFF;
+    localparam C_NET    = 24'hB0B0B0;
+    localparam C_NETBG  = 24'h2E6B2E;
+    localparam C_GRASS1 = 24'h2E8B2E;
+    localparam C_GRASS2 = 24'h3A9E3A;
+    localparam C_KEEPER = 24'hFF8C00;   // bright orange keeper kit
+    localparam C_GLOVES = 24'hFFE000;
+    localparam C_BALL   = 24'hF5F5F5;
+    localparam C_BLACK  = 24'h000000;
+
+    // ---- Object hit tests (each is a 1-bit "inside" flag) --------------
+    wire in_ball   = ball_show &&
+                     (x >= ball_x) && (x < ball_x + BALL_SIZE) &&
+                     (y >= ball_y) && (y < ball_y + BALL_SIZE);
+
+    wire in_keeper = (x + KEEP_HALF >= keeper_x) && (x < keeper_x + KEEP_HALF) &&
+                     (y >= keeper_y) && (y < keeper_y + KEEP_H);
+    // Gloves: the top 10 rows of the keeper's outer 8 px on each side
+    wire in_gloves = in_keeper && (y < keeper_y + 10) &&
+                     ((x + KEEP_HALF < keeper_x + 8) || (x + 8 >= keeper_x + KEEP_HALF));
+
+    wire in_bar    = (x >= GOAL_L) && (x < GOAL_R) && (y >= BAR_TOP) && (y < BAR_BOT);
+    wire in_posts  = (y >= BAR_TOP) && (y < GOAL_LINE) &&
+                     (((x >= GOAL_L) && (x < GOAL_L + POST_W)) ||
+                      ((x >= GOAL_R - POST_W) && (x < GOAL_R)));
+    wire in_goal   = (x >= GOAL_L + POST_W) && (x < GOAL_R - POST_W) &&
+                     (y >= BAR_BOT) && (y < GOAL_LINE);
+    wire net_line  = (x[3:0] == 4'd0) || (y[3:0] == 4'd0);   // grid every 16 px
+    wire in_line   = (y >= GOAL_LINE) && (y < GOAL_LINE + LINE_H);
+    wire in_spot   = (x + SPOT_R >= SPOT_X) && (x < SPOT_X + SPOT_R) &&
+                     (y + SPOT_R >= SPOT_Y) && (y < SPOT_Y + SPOT_R);
+    wire in_stands = (y < BAR_TOP) || ((y < GOAL_LINE) && !in_goal && !in_posts);
+
+    // ---- Priority colour mux -------------------------------------------
+    always @(*) begin
+        if (!video_on)       rgb = C_BLACK;     // must be black during blanking
+        else if (text_on)    rgb = C_WHITE;
+        else if (in_ball)    rgb = C_BALL;
+        else if (in_gloves)  rgb = C_GLOVES;
+        else if (in_keeper)  rgb = C_KEEPER;
+        else if (in_bar)     rgb = C_WHITE;
+        else if (in_posts)   rgb = C_WHITE;
+        else if (in_goal)    rgb = net_line ? C_NET : C_NETBG;
+        else if (in_stands)  rgb = stands_rgb;
+        else if (in_line)    rgb = C_WHITE;
+        else if (in_spot)    rgb = C_WHITE;
+        else                 rgb = (y[5]) ? C_GRASS1 : C_GRASS2;  // 32-px stripes
+    end
+endmodule

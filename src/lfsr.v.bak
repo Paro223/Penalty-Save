@@ -1,0 +1,25 @@
+// lfsr.v
+// 16-bit Linear Feedback Shift Register: a cheap pseudo-random number
+// generator made from a shift register and one XOR feedback.
+//
+// Taps 16, 14, 13, 11 (polynomial x^16 + x^14 + x^13 + x^11 + 1) give the
+// maximum period: it visits all 65,535 non-zero values before repeating.
+// It shifts every clock (25 million times a second), so the value we read
+// when the striker shoots depends on exactly when the player pressed the
+// buttons. That makes the shots feel random to a human.
+module lfsr (
+    input  wire        clk,
+    input  wire        reset,
+    output reg  [15:0] value
+);
+    wire feedback = value[15] ^ value[13] ^ value[12] ^ value[10];
+
+    initial value = 16'hACE1;        // any non-zero seed works
+
+    always @(posedge clk) begin
+        if (reset)
+            value <= 16'hACE1;       // all zeros would get stuck, so never use 0
+        else
+            value <= {value[14:0], feedback};
+    end
+endmodule

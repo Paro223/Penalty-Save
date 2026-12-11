@@ -1,0 +1,35 @@
+// ball.v
+// Ball position. Before a kick the ball sits on the penalty spot. During a
+// kick it moves up the screen by `speed` pixels every frame, and sideways
+// by speed/2 pixels toward the chosen side (a right shift by 1 divides by 2
+// for free in hardware). From the spot (y = 394) to the net (y = 150) is
+// 244 pixels up, so a side shot ends about 122 pixels left or right of the
+// centre: just inside the posts.
+module ball #(
+    parameter SPOT_X = 314, SPOT_Y = 394   // top-left corner of the ball on the spot
+)(
+    input  wire       clk,
+    input  wire       reset,
+    input  wire       frame_tick,
+    input  wire       new_kick,   // hold the ball on the spot
+    input  wire       moving,     // 1 while the ball is in flight
+    input  wire [1:0] dir,        // 0 = centre, 1 = left, 2 = right
+    input  wire [4:0] speed,      // vertical pixels per frame
+    output reg  [9:0] x,          // top-left corner of the 12x12 ball
+    output reg  [9:0] y
+);
+    wire [4:0] side_step = speed >> 1;   // horizontal speed = half the vertical
+
+    initial begin x = SPOT_X; y = SPOT_Y; end
+
+    always @(posedge clk) begin
+        if (reset || new_kick) begin
+            x <= SPOT_X;
+            y <= SPOT_Y;
+        end else if (frame_tick && moving) begin
+            y <= y - speed;
+            if (dir == 2'd1)      x <= x - side_step;
+            else if (dir == 2'd2) x <= x + side_step;
+        end
+    end
+endmodule

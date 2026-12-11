@@ -1,0 +1,27 @@
+// collision.v
+// Pure combinational logic that answers two questions every clock:
+//   saved:   is the ball overlapping the keeper's body?
+//   in_net:  has the ball travelled far enough up to be in the net?
+// Two rectangles overlap when each one starts before the other one ends,
+// on both the x axis and the y axis.
+module collision #(
+    parameter BALL_SIZE = 12,
+    parameter KEEP_HALF = 20, KEEP_TOP = 180, KEEP_H = 60,
+    parameter NET_Y = 150
+)(
+    input  wire [9:0] ball_x, ball_y,   // ball top-left
+    input  wire [9:0] keeper_x,         // keeper centre
+    output wire       saved,
+    output wire       in_net
+);
+    // Keeper rectangle: x from keeper_x-20 to keeper_x+20, y from 180 to 240.
+    // We add KEEP_HALF to both sides instead of subtracting so values
+    // never go negative (these are unsigned numbers).
+    wire overlap_x = (ball_x + BALL_SIZE + KEEP_HALF > keeper_x) &&
+                     (ball_x < keeper_x + KEEP_HALF);
+    wire overlap_y = (ball_y + BALL_SIZE > KEEP_TOP) &&
+                     (ball_y < KEEP_TOP + KEEP_H);
+
+    assign saved  = overlap_x && overlap_y;
+    assign in_net = (ball_y <= NET_Y);
+endmodule

@@ -1,0 +1,639 @@
+Analysis & Synthesis report for penalty_save
+Fri Dec 11 00:07:46 2026
+Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. General Register Statistics
+ 10. Inverted Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: Top-level Entity: |penalty_top
+ 13. Parameter Settings for User Entity Instance: debounce:u_btn_start
+ 14. Parameter Settings for User Entity Instance: debounce:u_btn_left
+ 15. Parameter Settings for User Entity Instance: debounce:u_btn_right
+ 16. Parameter Settings for User Entity Instance: game_core:u_game|collision:u_hit
+ 17. Parameter Settings for User Entity Instance: game_core:u_game|keeper:u_keeper
+ 18. Parameter Settings for User Entity Instance: game_core:u_game|ball:u_ball
+ 19. Port Connectivity Checks: "seven_seg:u_h2"
+ 20. Port Connectivity Checks: "seven_seg:u_h5"
+ 21. Port Connectivity Checks: "renderer:u_draw"
+ 22. Port Connectivity Checks: "game_core:u_game|lfsr:u_lfsr"
+ 23. Port Connectivity Checks: "game_core:u_game"
+ 24. Post-Synthesis Netlist Statistics for Top Partition
+ 25. Elapsed Time Per Partition
+ 26. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2024  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++---------------------------------+------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Fri Dec 11 00:07:46 2026          ;
+; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
+; Revision Name                   ; penalty_save                                   ;
+; Top-level Entity Name           ; penalty_top                                    ;
+; Family                          ; Cyclone V                                      ;
+; Logic utilization (in ALMs)     ; N/A                                            ;
+; Total registers                 ; 179                                            ;
+; Total pins                      ; 96                                             ;
+; Total virtual pins              ; 0                                              ;
+; Total block memory bits         ; 0                                              ;
+; Total DSP Blocks                ; 0                                              ;
+; Total HSSI RX PCSs              ; 0                                              ;
+; Total HSSI PMA RX Deserializers ; 0                                              ;
+; Total HSSI TX PCSs              ; 0                                              ;
+; Total HSSI PMA TX Serializers   ; 0                                              ;
+; Total PLLs                      ; 0                                              ;
+; Total DLLs                      ; 0                                              ;
++---------------------------------+------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6       ;                    ;
+; Top-level entity name                                                           ; penalty_top        ; penalty_save       ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 28          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 16          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-16        ;   0.0%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                      ;
++----------------------------------+-----------------+------------------------+---------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                        ; Library ;
++----------------------------------+-----------------+------------------------+---------------------------------------------------------------------+---------+
+; src/penalty_top.v                ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v    ;         ;
+; src/clk_div.v                    ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/clk_div.v        ;         ;
+; src/vga_controller.v             ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/vga_controller.v ;         ;
+; src/renderer.v                   ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/renderer.v       ;         ;
+; src/debounce.v                   ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/debounce.v       ;         ;
+; src/lfsr.v                       ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/lfsr.v           ;         ;
+; src/keeper.v                     ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v         ;         ;
+; src/ball.v                       ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/ball.v           ;         ;
+; src/collision.v                  ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/collision.v      ;         ;
+; src/game_fsm.v                   ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_fsm.v       ;         ;
+; src/game_core.v                  ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_core.v      ;         ;
+; src/text_overlay.v               ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/text_overlay.v   ;         ;
+; src/seven_seg.v                  ; yes             ; User Verilog HDL File  ; M:/ECE 287/LABS/FInal Project - P/penalty-save/src/seven_seg.v      ;         ;
++----------------------------------+-----------------+------------------------+---------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                        ;
++---------------------------------------------+----------------------+
+; Resource                                    ; Usage                ;
++---------------------------------------------+----------------------+
+; Estimate of Logic utilization (ALMs needed) ; 385                  ;
+;                                             ;                      ;
+; Combinational ALUT usage for logic          ; 652                  ;
+;     -- 7 input functions                    ; 0                    ;
+;     -- 6 input functions                    ; 116                  ;
+;     -- 5 input functions                    ; 108                  ;
+;     -- 4 input functions                    ; 91                   ;
+;     -- <=3 input functions                  ; 337                  ;
+;                                             ;                      ;
+; Dedicated logic registers                   ; 179                  ;
+;                                             ;                      ;
+; I/O pins                                    ; 96                   ;
+;                                             ;                      ;
+; Total DSP Blocks                            ; 0                    ;
+;                                             ;                      ;
+; Maximum fan-out node                        ; clk_div:u_clk|clk_25 ;
+; Maximum fan-out                             ; 180                  ;
+; Total fan-out                               ; 3025                 ;
+; Average fan-out                             ; 2.96                 ;
++---------------------------------------------+----------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                 ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------+----------------+--------------+
+; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                           ; Entity Name    ; Library Name ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------+----------------+--------------+
+; |penalty_top               ; 652 (22)            ; 179 (11)                  ; 0                 ; 0          ; 96   ; 0            ; |penalty_top                                  ; penalty_top    ; work         ;
+;    |clk_div:u_clk|         ; 1 (1)               ; 1 (1)                     ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|clk_div:u_clk                    ; clk_div        ; work         ;
+;    |debounce:u_btn_left|   ; 26 (26)             ; 22 (22)                   ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|debounce:u_btn_left              ; debounce       ; work         ;
+;    |debounce:u_btn_right|  ; 26 (26)             ; 22 (22)                   ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|debounce:u_btn_right             ; debounce       ; work         ;
+;    |debounce:u_btn_start|  ; 26 (26)             ; 22 (22)                   ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|debounce:u_btn_start             ; debounce       ; work         ;
+;    |game_core:u_game|      ; 214 (0)             ; 81 (0)                    ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|game_core:u_game                 ; game_core      ; work         ;
+;       |ball:u_ball|        ; 44 (44)             ; 20 (20)                   ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|game_core:u_game|ball:u_ball     ; ball           ; work         ;
+;       |collision:u_hit|    ; 41 (41)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|game_core:u_game|collision:u_hit ; collision      ; work         ;
+;       |game_fsm:u_fsm|     ; 67 (67)             ; 30 (30)                   ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|game_core:u_game|game_fsm:u_fsm  ; game_fsm       ; work         ;
+;       |keeper:u_keeper|    ; 50 (50)             ; 15 (15)                   ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|game_core:u_game|keeper:u_keeper ; keeper         ; work         ;
+;       |lfsr:u_lfsr|        ; 12 (12)             ; 16 (16)                   ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|game_core:u_game|lfsr:u_lfsr     ; lfsr           ; work         ;
+;    |renderer:u_draw|       ; 193 (193)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|renderer:u_draw                  ; renderer       ; work         ;
+;    |seven_seg:u_h0|        ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|seven_seg:u_h0                   ; seven_seg      ; work         ;
+;    |seven_seg:u_h1|        ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|seven_seg:u_h1                   ; seven_seg      ; work         ;
+;    |seven_seg:u_h3|        ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|seven_seg:u_h3                   ; seven_seg      ; work         ;
+;    |seven_seg:u_h4|        ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|seven_seg:u_h4                   ; seven_seg      ; work         ;
+;    |text_overlay:u_text|   ; 83 (83)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|text_overlay:u_text              ; text_overlay   ; work         ;
+;    |vga_controller:u_vga|  ; 33 (33)             ; 20 (20)                   ; 0                 ; 0          ; 0    ; 0            ; |penalty_top|vga_controller:u_vga             ; vga_controller ; work         ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------+----------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++--------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                     ;
++-----------------------------------------------+--------------------------------------------------------+
+; Register name                                 ; Reason for Removal                                     ;
++-----------------------------------------------+--------------------------------------------------------+
+; game_core:u_game|keeper:u_keeper|target[0,7]  ; Merged with game_core:u_game|keeper:u_keeper|committed ;
+; game_core:u_game|keeper:u_keeper|target[3..5] ; Merged with game_core:u_game|keeper:u_keeper|target[2] ;
+; game_core:u_game|game_fsm:u_fsm|speed[4]      ; Merged with game_core:u_game|game_fsm:u_fsm|speed[0]   ;
+; game_core:u_game|keeper:u_keeper|target[9]    ; Stuck at GND due to stuck port data_in                 ;
+; game_core:u_game|game_fsm:u_fsm|speed[0]      ; Stuck at GND due to stuck port data_in                 ;
+; Total Number of Removed Registers = 8         ;                                                        ;
++-----------------------------------------------+--------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 179   ;
+; Number of registers using Synchronous Clear  ; 93    ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 69    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++------------------------------------------------------+
+; Inverted Register Statistics                         ;
++--------------------------------------------+---------+
+; Inverted Register                          ; Fan out ;
++--------------------------------------------+---------+
+; game_core:u_game|keeper:u_keeper|x[8]      ; 8       ;
+; game_core:u_game|keeper:u_keeper|x[6]      ; 10      ;
+; game_core:u_game|ball:u_ball|y[1]          ; 4       ;
+; game_core:u_game|ball:u_ball|x[1]          ; 5       ;
+; game_core:u_game|ball:u_ball|x[8]          ; 10      ;
+; game_core:u_game|ball:u_ball|x[5]          ; 13      ;
+; game_core:u_game|ball:u_ball|x[4]          ; 6       ;
+; game_core:u_game|ball:u_ball|x[3]          ; 6       ;
+; game_core:u_game|ball:u_ball|y[8]          ; 5       ;
+; game_core:u_game|ball:u_ball|y[7]          ; 5       ;
+; game_core:u_game|ball:u_ball|y[3]          ; 4       ;
+; game_core:u_game|keeper:u_keeper|target[8] ; 4       ;
+; game_core:u_game|keeper:u_keeper|target[6] ; 8       ;
+; game_core:u_game|game_fsm:u_fsm|speed[2]   ; 4       ;
+; game_core:u_game|lfsr:u_lfsr|value[7]      ; 3       ;
+; game_core:u_game|lfsr:u_lfsr|value[6]      ; 3       ;
+; game_core:u_game|lfsr:u_lfsr|value[5]      ; 3       ;
+; game_core:u_game|lfsr:u_lfsr|value[0]      ; 2       ;
+; game_core:u_game|lfsr:u_lfsr|value[10]     ; 2       ;
+; game_core:u_game|lfsr:u_lfsr|value[13]     ; 2       ;
+; game_core:u_game|lfsr:u_lfsr|value[15]     ; 1       ;
+; game_core:u_game|lfsr:u_lfsr|value[11]     ; 1       ;
+; Total number of inverted registers = 22    ;         ;
++--------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |penalty_top|game_core:u_game|game_fsm:u_fsm|best[2]    ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |penalty_top|vga_controller:u_vga|x[3]                  ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |penalty_top|game_core:u_game|keeper:u_keeper|x[0]      ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |penalty_top|game_core:u_game|ball:u_ball|y[9]          ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |penalty_top|vga_controller:u_vga|y[2]                  ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |penalty_top|game_core:u_game|ball:u_ball|x[9]          ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |penalty_top|game_core:u_game|keeper:u_keeper|target[2] ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |penalty_top|game_core:u_game|keeper:u_keeper|x[3]      ;
+; 10:1               ; 4 bits    ; 24 LEs        ; 8 LEs                ; 16 LEs                 ; Yes        ; |penalty_top|game_core:u_game|game_fsm:u_fsm|goals[0]   ;
+; 10:1               ; 4 bits    ; 24 LEs        ; 8 LEs                ; 16 LEs                 ; Yes        ; |penalty_top|game_core:u_game|game_fsm:u_fsm|saves[0]   ;
+; 9:1                ; 4 bits    ; 24 LEs        ; 8 LEs                ; 16 LEs                 ; Yes        ; |penalty_top|game_core:u_game|game_fsm:u_fsm|speed[3]   ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |penalty_top|game_core:u_game|game_fsm:u_fsm|timer[5]   ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |penalty_top|game_core:u_game|game_fsm:u_fsm|state[0]   ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |penalty_top|game_core:u_game|ball:u_ball|y[1]          ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |penalty_top|game_core:u_game|ball:u_ball|x[8]          ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |penalty_top|game_core:u_game|keeper:u_keeper|target[6] ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |penalty_top|game_core:u_game|keeper:u_keeper|x[6]      ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |penalty_top|renderer:u_draw|rgb                        ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |penalty_top|renderer:u_draw|rgb[9]                     ;
+; 7:1                ; 3 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |penalty_top|text_overlay:u_text|Mux1                   ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |penalty_top|renderer:u_draw|rgb[7]                     ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |penalty_top|renderer:u_draw|rgb[5]                     ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |penalty_top|renderer:u_draw|rgb[16]                    ;
+; 10:1               ; 5 bits    ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |penalty_top|renderer:u_draw|rgb[4]                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |penalty_top ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; DEBOUNCE_BITS  ; 18    ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce:u_btn_start ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; CNT_BITS       ; 18    ; Signed Integer                           ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce:u_btn_left ;
++----------------+-------+-----------------------------------------+
+; Parameter Name ; Value ; Type                                    ;
++----------------+-------+-----------------------------------------+
+; CNT_BITS       ; 18    ; Signed Integer                          ;
++----------------+-------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce:u_btn_right ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; CNT_BITS       ; 18    ; Signed Integer                           ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: game_core:u_game|collision:u_hit ;
++----------------+-------+------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                 ;
++----------------+-------+------------------------------------------------------+
+; BALL_SIZE      ; 12    ; Signed Integer                                       ;
+; KEEP_HALF      ; 20    ; Signed Integer                                       ;
+; KEEP_TOP       ; 180   ; Signed Integer                                       ;
+; KEEP_H         ; 60    ; Signed Integer                                       ;
+; NET_Y          ; 150   ; Signed Integer                                       ;
++----------------+-------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: game_core:u_game|keeper:u_keeper ;
++----------------+-------+------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                 ;
++----------------+-------+------------------------------------------------------+
+; KEEPER_SPEED   ; 8     ; Signed Integer                                       ;
+; X_CENTER       ; 320   ; Signed Integer                                       ;
+; X_LEFT         ; 195   ; Signed Integer                                       ;
+; X_RIGHT        ; 445   ; Signed Integer                                       ;
++----------------+-------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: game_core:u_game|ball:u_ball ;
++----------------+-------+--------------------------------------------------+
+; Parameter Name ; Value ; Type                                             ;
++----------------+-------+--------------------------------------------------+
+; SPOT_X         ; 314   ; Signed Integer                                   ;
+; SPOT_Y         ; 394   ; Signed Integer                                   ;
++----------------+-------+--------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------+
+; Port Connectivity Checks: "seven_seg:u_h2" ;
++----------+-------+----------+--------------+
+; Port     ; Type  ; Severity ; Details      ;
++----------+-------+----------+--------------+
+; value[3] ; Input ; Info     ; Stuck at VCC ;
+; value[2] ; Input ; Info     ; Stuck at GND ;
+; value[1] ; Input ; Info     ; Stuck at VCC ;
+; value[0] ; Input ; Info     ; Stuck at GND ;
++----------+-------+----------+--------------+
+
+
++-----------------------------------------------+
+; Port Connectivity Checks: "seven_seg:u_h5"    ;
++-------------+-------+----------+--------------+
+; Port        ; Type  ; Severity ; Details      ;
++-------------+-------+----------+--------------+
+; value[1..0] ; Input ; Info     ; Stuck at VCC ;
+; value[3]    ; Input ; Info     ; Stuck at VCC ;
+; value[2]    ; Input ; Info     ; Stuck at GND ;
++-------------+-------+----------+--------------+
+
+
++----------------------------------------------------+
+; Port Connectivity Checks: "renderer:u_draw"        ;
++------------------+-------+----------+--------------+
+; Port             ; Type  ; Severity ; Details      ;
++------------------+-------+----------+--------------+
+; keeper_y[5..4]   ; Input ; Info     ; Stuck at VCC ;
+; keeper_y[9..8]   ; Input ; Info     ; Stuck at GND ;
+; keeper_y[1..0]   ; Input ; Info     ; Stuck at GND ;
+; keeper_y[7]      ; Input ; Info     ; Stuck at VCC ;
+; keeper_y[6]      ; Input ; Info     ; Stuck at GND ;
+; keeper_y[3]      ; Input ; Info     ; Stuck at GND ;
+; keeper_y[2]      ; Input ; Info     ; Stuck at VCC ;
+; ball_show        ; Input ; Info     ; Stuck at VCC ;
+; stands_rgb[8..7] ; Input ; Info     ; Stuck at GND ;
+; stands_rgb[22]   ; Input ; Info     ; Stuck at GND ;
+; stands_rgb[15]   ; Input ; Info     ; Stuck at GND ;
+; stands_rgb[11]   ; Input ; Info     ; Stuck at VCC ;
+; stands_rgb[10]   ; Input ; Info     ; Stuck at GND ;
+; stands_rgb[2]    ; Input ; Info     ; Stuck at GND ;
+; stands_rgb[0]    ; Input ; Info     ; Stuck at GND ;
++------------------+-------+----------+--------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "game_core:u_game|lfsr:u_lfsr"                                                               ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port         ; Type   ; Severity ; Details                                                                             ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; value[15..8] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "game_core:u_game"                                                                       ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; shot_dir ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 179                         ;
+;     ENA               ; 50                          ;
+;     ENA SCLR          ; 19                          ;
+;     SCLR              ; 74                          ;
+;     plain             ; 36                          ;
+; arriav_lcell_comb     ; 662                         ;
+;     arith             ; 198                         ;
+;         0 data inputs ; 11                          ;
+;         1 data inputs ; 166                         ;
+;         2 data inputs ; 6                           ;
+;         3 data inputs ; 7                           ;
+;         4 data inputs ; 4                           ;
+;         5 data inputs ; 4                           ;
+;     normal            ; 454                         ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 16                          ;
+;         2 data inputs ; 47                          ;
+;         3 data inputs ; 82                          ;
+;         4 data inputs ; 87                          ;
+;         5 data inputs ; 104                         ;
+;         6 data inputs ; 116                         ;
+;     shared            ; 10                          ;
+;         1 data inputs ; 7                           ;
+;         2 data inputs ; 3                           ;
+; boundary_port         ; 96                          ;
+;                       ;                             ;
+; Max LUT depth         ; 11.30                       ;
+; Average LUT depth     ; 4.82                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+    Info: Processing started: Fri Dec 11 00:07:35 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off penalty_save -c penalty_save
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file src/penalty_top.v
+    Info (12023): Found entity 1: penalty_top File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 13
+Info (12021): Found 1 design units, including 1 entities, in source file src/clk_div.v
+    Info (12023): Found entity 1: clk_div File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/clk_div.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file src/vga_controller.v
+    Info (12023): Found entity 1: vga_controller File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/vga_controller.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file src/renderer.v
+    Info (12023): Found entity 1: renderer File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/renderer.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file src/debounce.v
+    Info (12023): Found entity 1: debounce File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/debounce.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file src/lfsr.v
+    Info (12023): Found entity 1: lfsr File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/lfsr.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file src/keeper.v
+    Info (12023): Found entity 1: keeper File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file src/ball.v
+    Info (12023): Found entity 1: ball File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/ball.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file src/collision.v
+    Info (12023): Found entity 1: collision File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/collision.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file src/game_fsm.v
+    Info (12023): Found entity 1: game_fsm File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_fsm.v Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file src/game_core.v
+    Info (12023): Found entity 1: game_core File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_core.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file src/text_overlay.v
+    Info (12023): Found entity 1: text_overlay File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/text_overlay.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file src/seven_seg.v
+    Info (12023): Found entity 1: seven_seg File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/seven_seg.v Line: 2
+Info (12127): Elaborating entity "penalty_top" for the top level hierarchy
+Info (12128): Elaborating entity "clk_div" for hierarchy "clk_div:u_clk" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 34
+Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_controller:u_vga" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 44
+Info (12128): Elaborating entity "debounce" for hierarchy "debounce:u_btn_start" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 48
+Info (12128): Elaborating entity "game_core" for hierarchy "game_core:u_game" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 64
+Info (12128): Elaborating entity "lfsr" for hierarchy "game_core:u_game|lfsr:u_lfsr" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_core.v Line: 22
+Info (12128): Elaborating entity "collision" for hierarchy "game_core:u_game|collision:u_hit" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_core.v Line: 32
+Info (12128): Elaborating entity "game_fsm" for hierarchy "game_core:u_game|game_fsm:u_fsm" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_core.v Line: 42
+Info (12128): Elaborating entity "keeper" for hierarchy "game_core:u_game|keeper:u_keeper" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_core.v Line: 54
+Warning (10230): Verilog HDL assignment warning at keeper.v(20): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v Line: 20
+Warning (10230): Verilog HDL assignment warning at keeper.v(25): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v Line: 25
+Warning (10230): Verilog HDL assignment warning at keeper.v(26): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v Line: 26
+Warning (10230): Verilog HDL assignment warning at keeper.v(31): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v Line: 31
+Warning (10230): Verilog HDL assignment warning at keeper.v(32): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v Line: 32
+Warning (10230): Verilog HDL assignment warning at keeper.v(36): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v Line: 36
+Warning (10230): Verilog HDL assignment warning at keeper.v(37): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/keeper.v Line: 37
+Info (12128): Elaborating entity "ball" for hierarchy "game_core:u_game|ball:u_ball" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/game_core.v Line: 61
+Warning (10230): Verilog HDL assignment warning at ball.v(17): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/ball.v Line: 17
+Warning (10230): Verilog HDL assignment warning at ball.v(21): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/ball.v Line: 21
+Warning (10230): Verilog HDL assignment warning at ball.v(22): truncated value with size 32 to match size of target (10) File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/ball.v Line: 22
+Info (12128): Elaborating entity "text_overlay" for hierarchy "text_overlay:u_text" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 87
+Info (12128): Elaborating entity "renderer" for hierarchy "renderer:u_draw" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 97
+Info (12128): Elaborating entity "seven_seg" for hierarchy "seven_seg:u_h5" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 119
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[1]" is stuck at GND File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 19
+    Warning (13410): Pin "LEDR[2]" is stuck at GND File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 19
+    Warning (13410): Pin "LEDR[3]" is stuck at GND File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 19
+    Warning (13410): Pin "HEX2[0]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX2[1]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX2[2]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX2[3]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX2[4]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX2[5]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX2[6]" is stuck at GND File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX5[0]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX5[1]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX5[2]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX5[3]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX5[4]" is stuck at GND File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX5[5]" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "HEX5[6]" is stuck at GND File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 20
+    Warning (13410): Pin "VGA_BLANK_N" is stuck at VCC File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 24
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at GND File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 26
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 7 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "KEY[2]" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[2]" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[3]" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[4]" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[5]" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[6]" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[7]" File: M:/ECE 287/LABS/FInal Project - P/penalty-save/src/penalty_top.v Line: 18
+Info (21057): Implemented 760 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 81 output pins
+    Info (21061): Implemented 664 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 39 warnings
+    Info: Peak virtual memory: 4878 megabytes
+    Info: Processing ended: Fri Dec 11 00:07:46 2026
+    Info: Elapsed time: 00:00:11
+    Info: Total CPU time (on all processors): 00:00:14
+
+
