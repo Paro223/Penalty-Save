@@ -26,7 +26,9 @@
 
 ## Prerequisites:
 -DE1-SoC board (5CSEMA5F31C6) with power and USB cable
--Quartus Prime Lite 
+
+-Quartus Prime Lite
+
 -VGA monitor and VGA cable
 
 ## Setup and Installation: (Please try this out and comment)
